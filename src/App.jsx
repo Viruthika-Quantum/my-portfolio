@@ -109,7 +109,19 @@ function App() {
         <div className="section-heading"><div className="section-kicker">02 / EXPERTISE</div><div><p className="overline">TOOLS, FOUNDATIONS & CURIOSITY</p><h2>Growing a versatile<br />technical foundation.</h2></div></div>
         <div className="skills-grid">
           <article><span className="skill-number">01</span><h3>Programming</h3><p>[Add languages you use, such as Python, C++, Java, or JavaScript.]</p></article>
-          <article><span className="skill-number">02</span><h3>Development</h3><p>[Add frameworks, web technologies, tools, or platforms you work with.]</p></article>
+<article className="skill">
+  <span className="skill-number">02</span>
+  <h3>Development</h3>
+  <p>Software engineering workflows, AI-assisted development, and modern web technologies.</p>
+  <a
+    href="/Coursera%20Software%20Engineering%20with%20AI.pdf"
+    target="_blank"
+    rel="noreferrer"
+    className="text-link"
+  >
+    Coursera: Software Engineering with AI <span>&rarr;</span>
+  </a>
+</article>
           <article><span className="skill-number">03</span><h3>Quantum computing</h3><p>[Add tools and topics you are studying, such as Qiskit or quantum algorithms.]</p></article>
           <article><span className="skill-number">04</span><h3>Core CS</h3><p>[Add relevant foundations: algorithms, data structures, databases, systems, etc.]</p></article>
         </div>

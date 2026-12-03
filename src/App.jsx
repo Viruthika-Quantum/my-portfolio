@@ -13,14 +13,47 @@ const projects = [
   {
     number: '01',
     title: 'Virtual Lens',
-    description: 'Visitors scan a QR code to access a digital view of museum exhibits.They can explore visual details without touching delicate artifacts.The experience makes exhibitions more interactive and accessible.',
+    description: 'Visitors scan a QR code to access a digital view of museum exhibits. They can explore visual details without touching delicate artifacts.',
     tags: ['Online QR code', 'Node.js'],
     image: '/images/virtual-lens.jpeg',
     imageAlt: 'Virtual Lens museum experience model with QR codes and an interactive scan, view, explore flow',
   },
-  { number: '02', title: '[Project title]', description: 'A concise description of the problem this project solves and the value it creates.', tags: ['[Technology]', '[Technology]', '[Technology]'] },
-  { number: '03', title: '[Project title]', description: 'A concise description of the problem this project solves and the value it creates.', tags: ['[Technology]', '[Technology]', '[Technology]'] },
-]
+  {
+    number: '02',
+    title: 'Airtel STB Teardown',
+    description: 'Hardware teardown and internal architecture analysis of the Airtel Set-Top Box.',
+    tags: ['Hardware Teardown', 'Electronics'],
+    docUrl: '/Airtel_STB_Documentation.pdf',
+  },
+  {
+    number: '03',
+    title: 'Greenchef Kettle Teardown',
+    description: 'Engineering lab teardown and component analysis of the Greenchef electric kettle.',
+    tags: ['Hardware Teardown', 'Thermal & Power'],
+    docUrl: '/Greenchef_Kettle_Teardown_Report.pdf',
+  },
+  {
+    number: '04',
+    title: 'Norwood SMPS2005 LED Driver',
+    description: 'Circuit and power-stage teardown of the Norwood SMPS2005 LED driver.',
+    tags: ['Power Electronics', 'Teardown'],
+    docUrl: '/Norwood_SMPS2005_LED_Driver_Teardown.pdf',
+  },
+  {
+    number: '05',
+    title: 'OnePlus Dash Charger Teardown',
+    description: 'Fast-charging architecture and component teardown of the OnePlus DC0504B2GB Dash Charger.',
+    tags: ['Power Delivery', 'Teardown'],
+    docUrl: '/OnePlus_DC0504B2GB_Dash_Charger_Teardown.pdf',
+  },
+  {
+    number: '06',
+    title: 'Sony YY2968 Teardown',
+    description: 'Component-level teardown and engineering documentation of the Sony YY2968 audio device.',
+    tags: ['Audio Hardware', 'Teardown'],
+    docUrl: '/Sony_YY2968_Documentation.pdf',
+  },
+];
 
 function OrbitMark({ large = false }) {
   return <div className={`orbit-mark ${large ? 'orbit-mark--large' : ''}`} aria-hidden="true">
@@ -84,7 +117,54 @@ function App() {
 
       <section className="section projects" id="projects">
         <div className="projects__intro"><div className="section-kicker">03 / SELECTED WORK</div><div><p className="overline">PROJECTS & EXPERIMENTS</p><h2>Things I’ve been<br /><em>building.</em></h2></div><p>A selected collection of projects, experiments, and ideas. Replace each placeholder with work you are proud to discuss.</p></div>
-        <div className="projects-list">{projects.map((project) => <article className={`project-card ${project.image ? 'project-card--featured' : ''}`} key={project.number}><div className="project-card__top"><span>{project.number}</span><a href="https://github.com/Viruthika-Quantum" target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`}><ArrowUpRight /></a></div>{project.image && <img className="project-image" src={project.image} alt={project.imageAlt} />}<h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div><div className="project-links"><a href="https://github.com/Viruthika-Quantum" target="_blank" rel="noreferrer">GitHub profile</a><a href="#contact">[Live demo]</a></div></article>)}</div>
+        <div className="project-list">
+        {projects.map((project) => (
+          <article
+            className={`project-card ${project.image ? 'project-card--featured' : ''}`}
+            key={project.number}
+          >
+            <div className="project-card__top">
+              <span>{project.number}</span>
+              <a
+                href={project.docUrl || 'https://github.com'}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`View ${project.title}`}
+              >
+                <ArrowUpRight />
+              </a>
+            </div>
+            {project.image && (
+              <img
+                className="project-image"
+                src={project.image}
+                alt={project.imageAlt}
+              />
+            )}
+            <h3>{project.title}</h3>
+            <p>{project.description}</p>
+            <div className="project-tags">
+              {project.tags.map((tag) => (
+                <span key={tag}>{tag}</span>
+              ))}
+            </div>
+            <div className="project-links">
+              {project.docUrl ? (
+                <a href={project.docUrl} target="_blank" rel="noreferrer">
+                  View Documentation (PDF)
+                </a>
+              ) : (
+                <>
+                  <a href="https://github.com" target="_blank" rel="noreferrer">
+                    GitHub
+                  </a>
+                  <a href="#contact">Live demo</a>
+                </>
+              )}
+            </div>
+          </article>
+        ))}
+      </div>
       </section>
 
       <section className="section quantum" id="quantum">

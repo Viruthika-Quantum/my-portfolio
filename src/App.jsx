@@ -53,6 +53,15 @@ const projects = [
     tags: ['Audio Hardware', 'Teardown'],
     docUrl: '/Sony_YY2968_Documentation.pdf',
   },
+  {
+    number: '07',
+    title: 'NeoPixel Rainbow Digital Clock',
+    description: 'Design, circuit implementation, and documentation for the NeoPixel Rainbow Digital Clock project.',
+    tags: ['Embedded Systems', 'LEDs'],
+    docUrl: '/NeoPixel Rainbow Digital Clock - Project Documentation.pdf',
+    pptUrl: '/NeoPixel_Presentation.pdf', // <-- Replace with your exact presentation filename
+  },
+
 ];
 
 function OrbitMark({ large = false }) {
